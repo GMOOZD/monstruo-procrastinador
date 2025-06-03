@@ -11,3 +11,19 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* === MODO OSCURO === */
+body.dark-mode {
+  color: white !important;
+  background: black !important; /* Por si acaso, refuerza el fondo */
+}
+
+body.dark-mode a,
+body.dark-mode span,
+body.dark-mode button {
+  color: white !important;
+  background: transparent;
+  border-color: white;
+}
+
+/* Puedes agregar más estilos aquí para personalizar otros elementos en modo oscuro */

@@ -1,0 +1,45 @@
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+nav button,
+nav a,
+nav span,
+.hamburger-menu {
+  margin-right: 0.5rem;
+  /* Todos los elementos, incluido el menú hamburguesa, con separación horizontal */
+}
+
+.hamburger-menu {
+  position: relative;
+  display: flex; /* <-- importante para que su botón y contenido estén en línea */
+  align-items: center;
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  margin-left: 1rem;
+}
+
+.menu-content {
+  position: absolute;
+  right: 0;
+  top: 2.5rem;
+  background: rgba(80, 80, 80, 0.65); /* Gris oscuro con transparencia */
+  color: white;
+  border-radius: 8px;
+  padding: 1rem;
+  min-width: 180px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
