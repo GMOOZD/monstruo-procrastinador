@@ -3,7 +3,7 @@ import React, { useState } from "react";
 
 // ───── 1. Lista de videos con ID legible (YouTubeId ahora es la URL completa) ─────
 const allVideos = [
-  { id: "video1", youtubeId: "https://www.youtube-nocookie.com/embed/Rj_S5s6D_p8", titulo: "Pickle Rick", descripcion: "¡Soy un pepinillo!" },
+  { id: "video1", youtubeId: "https://youtu.be/ECU9wnvfLtQ?si=4URECb2dZ0ts0gjg", titulo: "Pickle Rick", descripcion: "¡Soy un pepinillo!" },
   { id: "video2", youtubeId: "https://www.youtube-nocookie.com/embed/8L8QuQvpA5U", titulo: "Wubba Lubba Dub-Dub", descripcion: "La frase mítica de Rick." },
   { id: "video3", youtubeId: "https://www.youtube-nocookie.com/embed/BBU5ggL6dY8", titulo: "Ants in My Eyes Johnson", descripcion: "Interdimensional Cable." },
   { id: "video4", youtubeId: "https://www.youtube-nocookie.com/embed/Uo5ME4aFUWA", titulo: "Show Me What You Got", descripcion: "¡Get Schwifty!" },
@@ -11,7 +11,7 @@ const allVideos = [
   { id: "video6", youtubeId: "https://www.youtube-nocookie.com/embed/kKBxkGL9rdc", titulo: "Cronenberg World", descripcion: "Dimensión Y rick B." },
   { id: "video7", youtubeId: "https://www.youtube-nocookie.com/embed/3w1FiS8nZ7Y", titulo: "Mr Meeseeks", descripcion: "¡Existo para servirte!" },
   { id: "video8", youtubeId: "https://www.youtube-nocookie.com/embed/3DFw51ryhKI", titulo: "Tiny Rick Song", descripcion: "Let Me Out, Tiny Rick!" },
-  { id: "video9", youtubeId: "https://www.youtube-nocookie.com/embed/1-7ABIM2qjU", titulo: "The Cat Misterioso", descripcion: "¿Por qué puede hablar?" },
+  { id: "video9", youtubeId: "https://youtu.be/ECU9wnvfLtQ?si=4URECb2dZ0ts0gjg", titulo: "The Cat Misterioso", descripcion: "¿Por qué puede hablar?" },
   { id: "video10", youtubeId: "https://www.youtube-nocookie.com/embed/fBK2TycIgBA", titulo: "Morty Mind Blowers", descripcion: "Recuerdos borrados." },
   { id: "video11", youtubeId: "https://www.youtube-nocookie.com/embed/dtSyEzr8b7w", titulo: "Gazorpazorpfield", descripcion: "Otra parodia interdimensional." },
   { id: "video12", youtubeId: "https://www.youtube-nocookie.com/embed/1wZdQfcvRCA", titulo: "Mr Poopybutthole", descripcion: "¡Ooo-wee!" },
@@ -38,18 +38,20 @@ const allVideos = [
 // ───── 2. Estilos ─────
 const styles = {
   container: {
-    // Eliminada la propiedad 'background' para que sea transparente
-    fontFamily: "'Orbitron', sans-serif",
-    color: "#333333", // Texto oscuro
-    minHeight: "100vh",
-    padding: "2rem",
-    textAlign: "center",
+
+    container: {
+    fontFamily: "Rubik', sans-serif",
+    color: '#00ffcc',
+    minHeight: '100vh',
+    padding: '2rem',
+    textAlign: 'center',
   },
   title: {
-    textShadow: "0 0 5px #00aaff, 0 0 10px #0088cc", // Un azul más claro
-    color: "#0055aa", // Color de título azul oscuro
-    marginBottom: "2rem",
+    textShadow: '0 0 5px #00ffcc, 0 0 10px #00ffaa',
+    marginBottom: '2rem',
   },
+  },
+
   grid: {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
@@ -58,14 +60,14 @@ const styles = {
     margin: "0 auto",
   },
   card: {
-    background: "rgba(0, 170, 255, 0.08)", // Fondo de tarjeta azul muy claro
-    border: "2px solid #00aaff", // Borde azul
+    background: "rgba(4, 120, 6, 0.08)", 
+    border: "2px solid rgb(0, 255, 76)",
     borderRadius: "15px",
     padding: "1rem",
-    boxShadow: "0 0 10px rgba(0, 170, 255, 0.4)", // Sombra azul
+    boxShadow: "0 0 10px rgba(0, 255, 38, 0.4)", 
     transition: "transform 0.3s, box-shadow 0.3s",
   },
-  cardHover: { transform: "scale(1.05)", boxShadow: "0 0 20px rgba(0, 170, 255, 0.7)" }, // Sombra azul más intensa
+  cardHover: { transform: "scale(1.05)", boxShadow: "0 0 20px rgba(12, 221, 89, 0.7)" }, 
   iframe: {
     width: "100%",
     aspectRatio: "16/9",
@@ -73,8 +75,8 @@ const styles = {
     borderRadius: "10px",
     marginBottom: "0.5rem",
   },
-  h2: { margin: "0.5rem 0", color: "#0055aa" }, // Títulos de video azules
-  p: { color: "#555555", fontSize: "0.9rem" }, // Descripción gris oscuro
+  h2: { margin: "0.5rem 0", color: "#0055aa" }, 
+  p: { color: "#555555", fontSize: "0.9rem" }, 
   pagination: {
     display: "flex",
     justifyContent: "center",
@@ -83,18 +85,18 @@ const styles = {
   },
   pageBtn: {
     background: "transparent",
-    border: "2px solid #00aaff", // Borde de botón azul
-    color: "#00aaff", // Texto de botón azul
+    border: "2px solid rgb(0, 255, 47)", 
+    color: "#00aaff", 
     borderRadius: "8px",
     padding: "0.4rem 1rem",
     cursor: "pointer",
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "'Rubik', sans-serif",
     fontSize: "1rem",
     transition: "background 0.3s, color 0.3s",
   },
   pageBtnActive: {
-    background: "#00aaff", // Fondo de botón activo azul
-    color: "#ffffff", // Texto de botón activo blanco
+    background: "#00ffaa", 
+    color: "#ffffff", 
   },
 };
 
@@ -109,8 +111,6 @@ export default function Videos() {
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>Mejores Momentos — Rick & Morty</h1>
-
       <div style={styles.grid}>
         {currentVideos.map((video, idx) => (
           <div

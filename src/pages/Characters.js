@@ -30,9 +30,9 @@ const mockData = [
     imagen: 'https://rickandmortyapi.com/api/character/avatar/5.jpeg',
   },
   {
-    nombre: 'Birdperson',
+    nombre: 'Persona pájaro',
     descripcion: 'Mejor amigo de Rick, un guerrero estoico de otra dimensión.',
-    imagen: 'https://rickandmortyapi.com/api/character/avatar/8.jpeg',
+    imagen: 'https://pbs.twimg.com/media/D-WH4xsWkAIKDbR.jpg',
   },
   {
     nombre: 'Squanchy',
@@ -58,15 +58,15 @@ const mockData = [
 
 const styles = {
   container: {
-    // Removed 'background' property to make the component transparent
-    fontFamily: "'Orbitron', sans-serif",
-    color: '#333333', // Adjusted to a darker color for better readability on lighter backgrounds
+  
+    fontFamily: "'ubik', sans-serif",
+    color: '#333333',
     minHeight: '100vh',
     padding: '2rem',
     textAlign: 'center',
   },
   title: {
-    textShadow: '0 0 5px #00ffcc, 0 0 10px #00ffaa',
+    textShadow:  '0 0 5px #00ffcc, 0 0 10px #00ffaa',
     marginBottom: '2rem',
     color: '#0055aa', // Adjusted for better contrast
   },

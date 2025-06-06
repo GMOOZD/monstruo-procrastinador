@@ -20,9 +20,10 @@ export default function Navbar() {
   };
 
   const colorOptions = [
-    { label: "Claro", value: "white" },
+    { label: "Intergaláctico", value: "#080339" },
     { label: "Oscuro", value: "black" },
-    { label: "Verde Rick", value: "#70e000" }
+    { label: "Verde Rick", value: "#70e000" },
+    { label: "Claro", value: "white" }
   ];
 
   // Calcula el total del carrito

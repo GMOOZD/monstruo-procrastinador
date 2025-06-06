@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 const styles = {
   container: {
-    fontFamily: "'Orbitron', sans-serif",
+    fontFamily: "Rubik', sans-serif",
     color: '#00ffcc',
     minHeight: '100vh',
     padding: '2rem',
