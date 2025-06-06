@@ -94,3 +94,25 @@ nav span:hover,
   color: #00ffaa;
   text-shadow: 0 0 8px #00ffaa;
 }
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;  /* Solo un punto blanco, sin fondo adicional */
+  border-radius: 50%;
+  animation: star-float 3s linear forwards;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+@keyframes star-float {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+}

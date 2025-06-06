@@ -37,23 +37,19 @@ const mockData = [
   {
     nombre: 'Squanchy',
     descripcion: 'Un amigo excéntrico de Rick que puede transformarse al "squanch-arse".',
-    imagen: 'https://rickandmortyapi.com/api/character/avatar/10.jpeg',
+    imagen: 'https://i.pinimg.com/474x/02/db/0f/02db0f08c713285d0769215432facae1.jpg',
   },
   {
-    nombre: 'Mr. Meeseeks',
+    nombre: 'Sr. Meeseeks',
     descripcion: 'Criaturas azules que existen para cumplir un solo propósito y luego desaparecen.',
-    imagen: 'https://rickandmortyapi.com/api/character/avatar/11.jpeg',
+    imagen: 'https://images.bigbadtoystore.com/images/p/full/2020/10/5b3a6cb5-45c3-4e0a-add2-2dd56cf1e3a0.jpg',
   },
   {
     nombre: 'Jessica',
     descripcion: 'La compañera de clase de Morty y su interés amoroso, a menudo ajena a sus aventuras.',
-    imagen: 'https://rickandmortyapi.com/api/character/avatar/13.jpeg',
+    imagen: 'https://i.pinimg.com/474x/6a/03/dd/6a03dde4aefb5db8adc1aef7e1a2dc5a.jpg',
   },
-  {
-    nombre: 'Tammy Gueterman',
-    descripcion: 'Ex-amiga de Summer y agente de la Federación Galáctica.',
-    imagen: 'https://rickandmortyapi.com/api/character/avatar/14.jpeg',
-  },
+
 ];
 
 const styles = {

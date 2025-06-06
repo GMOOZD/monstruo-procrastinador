@@ -28,6 +28,23 @@ export default function Navbar() {
 
   // Calcula el total del carrito
   const totalCarrito = carrito.reduce((sum, ep) => sum + (Number(ep.price) || 0), 0);
+  // 👇 Simple generador de estrellas
+setInterval(() => {
+  const navbar = document.querySelector('.navbar');
+  if (!navbar) return;
+
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * navbar.offsetWidth + 'px';
+  star.style.top = navbar.offsetHeight + 'px';
+  star.style.animationDuration = (2 + Math.random() * 2) + 's';
+
+  navbar.appendChild(star);
+
+  setTimeout(() => {
+    star.remove();
+  }, 4000);
+}, 400);
 
   return (
     <nav className="navbar">
