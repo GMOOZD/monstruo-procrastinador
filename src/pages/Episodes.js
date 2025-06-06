@@ -1,9 +1,7 @@
-// src/pages/Episodios.js
 import React, { useEffect, useState } from 'react';
 
 const styles = {
   container: {
-    background: 'radial-gradient(ellipse at center, #0f0f0f 0%, #050505 100%)',
     fontFamily: "'Orbitron', sans-serif",
     color: '#00ffcc',
     minHeight: '100vh',
@@ -19,6 +17,9 @@ const styles = {
     borderRadius: '5px',
     fontSize: '1rem',
     marginBottom: '2rem',
+    background: '#0a0a0a',
+    color: '#00ffcc',
+    border: '1px solid #00ffaa',
   },
   temporadaBox: {
     background: 'rgba(0, 255, 204, 0.1)',
@@ -47,15 +48,17 @@ const styles = {
     borderRadius: '5px',
     marginTop: '0.5rem',
     cursor: 'pointer',
+    fontFamily: "'Orbitron', sans-serif",
   },
   carritoBox: {
-    background: '#111',
+    background: 'rgba(17, 17, 17, 0.9)',
     border: '2px solid #00ffaa',
     borderRadius: '15px',
     padding: '1rem',
     margin: '2rem auto',
     maxWidth: '400px',
     color: '#00ffcc',
+    boxShadow: '0 0 10px #00ffaa66',
   },
   carritoButtons: {
     display: 'flex',
@@ -74,9 +77,17 @@ const Episodios = () => {
 
   useEffect(() => {
     fetch("https://mock.apidog.com/m1/912109-894454-default/temporadas")
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) {
+          throw new Error(`HTTP error! Status: ${res.status}`);
+        }
+        return res.json();
+      })
       .then(data => setTemporadas(data))
-      .catch(() => setError("Error al cargar temporadas."));
+      .catch((err) => {
+        console.error("Error al cargar temporadas:", err);
+        setError("Error al cargar temporadas. Por favor, verifica tu conexión o la configuración del proxy.");
+      });
   }, []);
 
   const handleSelect = (e) => {

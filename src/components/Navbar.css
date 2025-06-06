@@ -3,10 +3,10 @@ nav {
   align-items: center;
   gap: 1rem;
   padding: 1rem 2rem;
-  background: radial-gradient(ellipse at center, #0f0f0f 0%, #050505 100%);
-  font-family: 'Orbitron', sans-serif;
-  color: #00ffcc;
-  box-shadow: 0 0 15px #00ffaa88;
+  background: radial-gradient(ellipse at center, #151526 0%, #080339 100%);
+  font-family: 'Rubik', sans-serif;
+  color: #00a786;
+  box-shadow: 0 0 15px #00ffaa32;
   position: relative;
   user-select: none;
 }
@@ -36,7 +36,7 @@ nav span:hover,
   display: flex;
   align-items: center;
   cursor: pointer;
-  margin-left: auto; /* Empuja el menu hamburguesa a la derecha */
+  margin-left: auto; 
 }
 
 .hamburger-btn {
