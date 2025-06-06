@@ -5,14 +5,17 @@ const mockData = [
   {
     nombre: 'Rick Sánchez',
     descripcion: 'Científico loco y genio interdimensional. Le gusta el caos.',
+    imagen: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
   },
   {
     nombre: 'Morty Smith',
     descripcion: 'Nieto inseguro pero valiente. Acompaña a Rick en sus aventuras.',
+    imagen: 'https://rickandmortyapi.com/api/character/avatar/2.jpeg',
   },
   {
     nombre: 'Summer Smith',
     descripcion: 'Hermana de Morty. Inteligente, decidida y cansada del drama familiar.',
+    imagen: 'https://rickandmortyapi.com/api/character/avatar/3.jpeg',
   },
 ];
 
@@ -49,11 +52,16 @@ const styles = {
     boxShadow: '0 0 20px #00ffaa',
   },
   h2: {
-    marginTop: 0,
+    marginTop: '0.5rem',
     color: '#ffffff',
   },
   p: {
     color: '#c0fefe',
+  },
+  img: {
+    width: '100%',
+    borderRadius: '10px',
+    marginBottom: '0.5rem',
   },
 };
 
@@ -81,6 +89,7 @@ const Personajes = () => {
             onMouseEnter={() => setHoverIndex(index)}
             onMouseLeave={() => setHoverIndex(null)}
           >
+            <img src={personaje.imagen} alt={personaje.nombre} style={styles.img} />
             <h2 style={styles.h2}>{personaje.nombre}</h2>
             <p style={styles.p}>{personaje.descripcion}</p>
           </div>
