@@ -64,7 +64,7 @@ const styles = {
   },
   header: {
     textAlign: 'center',
-    color: '#00ffaa',
+    color: 'rgb(0, 204, 255)',
     textShadow: '0 0 5px #00ffaa, 0 0 10px #00ccff',
     marginBottom: '2rem',
   },
