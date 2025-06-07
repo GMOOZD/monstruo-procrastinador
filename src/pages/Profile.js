@@ -3,7 +3,6 @@ import { useState } from "react";
 
 // Datos de la línea de tiempo (Temporadas 1, 2 y 3)
 const timelineData = [
-  // Temporada 1
   {
     id: 1,
     fecha: "2013-12-02",
@@ -20,8 +19,6 @@ const timelineData = [
     episodio: "Temporada 1, Episodio 2",
     imagen: "https://rickandmortyapi.com/api/character/avatar/2.jpeg",
   },
-
-  // Temporada 2
   {
     id: 3,
     fecha: "2015-07-26",
@@ -38,8 +35,6 @@ const timelineData = [
     episodio: "Temporada 2, Episodio 4",
     imagen: "https://rickandmortyapi.com/api/character/avatar/4.jpeg",
   },
-
-  // Temporada 3
   {
     id: 5,
     fecha: "2017-04-01",
@@ -62,7 +57,7 @@ const styles = {
   container: {
     fontFamily: "'ubik', sans-serif",
     minHeight: '100vh',
-    color: '#fff',
+    color: 'rgb(85, 85, 85)',
     padding: '3rem 2rem',
     maxWidth: '1200px',
     margin: '0 auto',
@@ -99,8 +94,8 @@ const styles = {
     marginTop: '2rem',
   },
   event: {
-    backgroundColor: 'rgba(162, 162, 162, 0.30)',
-    borderLeft: '4px solid #00ffaa',
+    backgroundColor: 'rgba(0, 255, 204, 0.1)',
+    border: '2px solid #00ffaa',
     padding: '1.5rem',
     borderRadius: '10px',
     boxShadow: '0 0 10px #00ffaa33',
@@ -108,6 +103,11 @@ const styles = {
     flexDirection: 'column',
     alignItems: 'center',
     textAlign: 'center',
+    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+  },
+  eventHover: {
+    transform: 'scale(1.05)',
+    boxShadow: '0 0 25px #00ffaa, 0 0 40px #00ffaa',
   },
   image: {
     width: '80px',
@@ -131,6 +131,7 @@ export default function Profile() {
   const { user } = useAuthContext();
   const [busqueda, setBusqueda] = useState("");
   const [temporadaSeleccionada, setTemporadaSeleccionada] = useState("");
+  const [hoverIndex, setHoverIndex] = useState(null);
 
   const eventosFiltrados = timelineData.filter((evento) => {
     const coincideTexto =
@@ -147,7 +148,7 @@ export default function Profile() {
     <div style={styles.container}>
       <h2 style={styles.header}>Línea de Tiempo Multiversal</h2>
       <p style={{ textAlign: 'center' }}>
-        Bienvenido, <strong>{user?.username}</strong>
+        Bienvenido <strong>{user?.username}</strong>
       </p>
 
       <div style={styles.filtroContainer}>
@@ -158,7 +159,6 @@ export default function Profile() {
           onChange={(e) => setBusqueda(e.target.value)}
           style={styles.input}
         />
-
         <select
           value={temporadaSeleccionada}
           onChange={(e) => setTemporadaSeleccionada(e.target.value)}
@@ -173,8 +173,16 @@ export default function Profile() {
 
       {eventosFiltrados.length > 0 ? (
         <div style={styles.eventosGrid}>
-          {eventosFiltrados.map((evento) => (
-            <div key={evento.id} style={styles.event}>
+          {eventosFiltrados.map((evento, index) => (
+            <div
+              key={evento.id}
+              style={{
+                ...styles.event,
+                ...(hoverIndex === index ? styles.eventHover : {}),
+              }}
+              onMouseEnter={() => setHoverIndex(index)}
+              onMouseLeave={() => setHoverIndex(null)}
+            >
               <img src={evento.imagen} alt={evento.titulo} style={styles.image} />
               <h3 style={styles.title}>{evento.titulo}</h3>
               <p style={styles.subtitle}>{evento.fecha} — {evento.episodio}</p>
