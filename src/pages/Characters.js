@@ -9,7 +9,7 @@ const mockData = [
     imagen: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
   },
   {
-    nombre: 'Morty Smith',
+    nombre: 'Morty PABLO Smith',
     descripcion: 'Nieto inseguro pero valiente. Acompaña a Rick en sus aventuras.',
     imagen: 'https://rickandmortyapi.com/api/character/avatar/2.jpeg',
   },
@@ -40,7 +40,7 @@ const mockData = [
     imagen: 'https://i.pinimg.com/474x/02/db/0f/02db0f08c713285d0769215432facae1.jpg',
   },
   {
-    nombre: 'Sr. Meeseeks',
+    nombre: 'Sr. PABLO Meeseeks',
     descripcion: 'Criaturas azules que existen para cumplir un solo propósito y luego desaparecen.',
     imagen: 'https://images.bigbadtoystore.com/images/p/full/2020/10/5b3a6cb5-45c3-4e0a-add2-2dd56cf1e3a0.jpg',
   },
