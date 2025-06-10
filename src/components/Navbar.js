@@ -8,13 +8,14 @@ import './Navbar.css';
 export default function Navbar() {
   const { user, logout } = useAuthContext();
   const { color, changeColor } = useTheme();
-  const { carrito, limpiarCarrito } = useCart();  // Asegúrate que CartProvider envuelve
+  // Destructure removeFromCart from useCart
+  const { carrito, limpiarCarrito, removeFromCart } = useCart();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
-    limpiarCarrito();  // Limpia carrito al cerrar sesión
+    limpiarCarrito();
     setOpen(false);
     navigate("/");
   };
@@ -28,23 +29,28 @@ export default function Navbar() {
 
   // Calcula el total del carrito
   const totalCarrito = carrito.reduce((sum, ep) => sum + (Number(ep.price) || 0), 0);
+
   // 👇 Simple generador de estrellas
-setInterval(() => {
-  const navbar = document.querySelector('.navbar');
-  if (!navbar) return;
+  // Consider moving this effect into a custom hook or a dedicated component
+  // if it becomes more complex, or if you need to control its lifecycle more precisely.
+  // For this example, we'll keep it as is, but be aware of its potential impact
+  // on component re-renders if not optimized.
+  setInterval(() => {
+    const navbar = document.querySelector('.navbar');
+    if (!navbar) return;
 
-  const star = document.createElement('div');
-  star.className = 'star';
-  star.style.left = Math.random() * navbar.offsetWidth + 'px';
-  star.style.top = navbar.offsetHeight + 'px';
-  star.style.animationDuration = (2 + Math.random() * 2) + 's';
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * navbar.offsetWidth + 'px';
+    star.style.top = navbar.offsetHeight + 'px';
+    star.style.animationDuration = (2 + Math.random() * 2) + 's';
 
-  navbar.appendChild(star);
+    navbar.appendChild(star);
 
-  setTimeout(() => {
-    star.remove();
-  }, 4000);
-}, 400);
+    setTimeout(() => {
+      star.remove();
+    }, 4000);
+  }, 400);
 
   return (
     <nav className="navbar">
@@ -112,8 +118,25 @@ setInterval(() => {
                 ) : (
                   <ul style={{ paddingLeft: 20, maxHeight: 120, overflowY: "auto" }}>
                     {carrito.map((ep, idx) => (
-                      <li key={ep.id || idx} style={{ fontSize: 13 }}>
-                        <strong>{ep.name || ep.titulo}</strong> (T{ep.temporada}) – ${ep.price}
+                      <li key={ep.id || idx} style={{ fontSize: 13, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <span>
+                          <strong>{ep.name || ep.titulo}</strong> (T{ep.temporada}) – ${ep.price}
+                        </span>
+                        <button
+                          onClick={() => removeFromCart(ep.id)} // Call removeFromCart with the item's ID
+                          style={{
+                            marginLeft: 10,
+                            background: "#e53935",
+                            color: "#fff",
+                            border: "none",
+                            borderRadius: "4px",
+                            padding: "4px 8px",
+                            cursor: "pointer",
+                            fontSize: "0.7em"
+                          }}
+                        >
+                          Quitar
+                        </button>
                       </li>
                     ))}
                   </ul>
