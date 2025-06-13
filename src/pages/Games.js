@@ -115,7 +115,7 @@ export default function Games() {
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>🎮 Juegos Rick and Morty</h1>
+      <h1 style={styles.title}> Juegos Rick and Morty</h1>
       <div style={styles.grid}>
         {games.map((game, idx) => (
           <a
