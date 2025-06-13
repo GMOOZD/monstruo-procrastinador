@@ -1,8 +1,15 @@
-import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import { useEffect } from "react";
-import { CartProvider } from "./context/CartContext";         // 1. CartProvider
-import { AuthProvider, useAuthContext } from "./context/AuthContext"; // 2. AuthProvider
+import { CartProvider } from "./context/CartContext";
+import { AuthProvider, useAuthContext } from "./context/AuthContext";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
+
 import Navbar from "./components/Navbar";
 import LandingPage from "./pages/LandingPage";
 import Login from "./pages/Login";
@@ -33,28 +40,57 @@ function AppContent() {
     };
   }, [color]);
 
-  useEffect(() => {
-    const authPages = ["/", "/login"];
-    if (!user && !authPages.includes(location.pathname)) {
-      navigate("/");
-    }
-  }, [user, location.pathname, navigate]);
-
-  const hideNavbar =
-    location.pathname === "/" ||
-    location.pathname === "/login";
+  const hideNavbar = location.pathname === "/" || location.pathname === "/login";
 
   return (
     <>
       {!hideNavbar && <Navbar />}
       <Routes>
+        {/* Públicas */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/characters" element={<Characters />} />
-        <Route path="/characters/:id" element={<CharacterDetail />} />
-        <Route path="/episodes" element={<Episodes />} />
-        <Route path="/locations" element={<Locations />} />
-        <Route path="/games" element={<Games />} />
+
+        {/* Protegidas */}
+        <Route
+          path="/characters"
+          element={
+            <PrivateRoute>
+              <Characters />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/characters/:id"
+          element={
+            <PrivateRoute>
+              <CharacterDetail />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/episodes"
+          element={
+            <PrivateRoute>
+              <Episodes />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/locations"
+          element={
+            <PrivateRoute>
+              <Locations />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/games"
+          element={
+            <PrivateRoute>
+              <Games />
+            </PrivateRoute>
+          }
+        />
         <Route
           path="/profile"
           element={
