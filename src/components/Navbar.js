@@ -51,6 +51,7 @@ setInterval(() => {
       <Link to="/profile">Línea de Tiempo</Link>
       <Link to="/characters">Personajes</Link>
       <Link to="/episodes">Comprar</Link>
+      <Link to="/games">Juegos</Link>
       {user && <Link to="/locations">Videos</Link>}
 
       {user && (

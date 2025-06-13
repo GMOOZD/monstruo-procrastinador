@@ -5,6 +5,7 @@ export default function LandingPage() {
   const navigate = useNavigate();
   const [fadeIn, setFadeIn] = useState(false);
   const [portals, setPortals] = useState([]);
+  const [showVideo, setShowVideo] = useState(false);
   const starsRef = useRef(null);
 
   useEffect(() => {
@@ -18,7 +19,6 @@ export default function LandingPage() {
     createStars(600);
   };
 
-  // Fondo de estrellas parpadeantes con movimiento suave
   const createStars = (count) => {
     const canvas = starsRef.current;
     if (!canvas) return;
@@ -42,7 +42,6 @@ export default function LandingPage() {
     const animate = () => {
       ctx.clearRect(0, 0, w, h);
 
-      // Fondo de gradiente sutil para dar profundidad
       const gradient = ctx.createRadialGradient(w / 2, h / 2, w / 10, w / 2, h / 2, w);
       gradient.addColorStop(0, "#001522");
       gradient.addColorStop(1, "#000010");
@@ -54,7 +53,6 @@ export default function LandingPage() {
         if (star.alpha <= 0 || star.alpha >= 1) star.delta = -star.delta;
         star.x += star.vx;
         star.y += star.vy;
-        // rebote suave en límites
         if (star.x < 0 || star.x > w) star.vx = -star.vx;
         if (star.y < 0 || star.y > h) star.vy = -star.vy;
 
@@ -71,7 +69,6 @@ export default function LandingPage() {
     animate();
   };
 
-  // Agregar portal al click
   const handleAddPortal = (e) => {
     const size = 120 + Math.random() * 100;
     setPortals((old) => [
@@ -86,6 +83,10 @@ export default function LandingPage() {
   };
 
   const handleContinue = () => {
+    setShowVideo(true);
+  };
+
+  const handleSkip = () => {
     navigate("/login");
   };
 
@@ -128,8 +129,22 @@ export default function LandingPage() {
         ENTRAR AL PORTAL
       </button>
 
+      {showVideo && (
+        <div style={styles.videoOverlay}>
+          <video
+            src="/video-intro.mp4"
+            style={styles.video}
+            autoPlay
+            controls={false}
+            onEnded={handleSkip}
+          />
+          <button style={styles.skipButton} onClick={handleSkip}>
+            SKIP →
+          </button>
+        </div>
+      )}
+
       <style>{`
-        /* Glitch effect for title */
         .glitch {
           position: relative;
           color: #00ffcc;
@@ -166,63 +181,33 @@ export default function LandingPage() {
         }
 
         @keyframes glitchTop {
-          0% {
-            clip: rect(0, 9999px, 5px, 0);
-            transform: translate(0);
-          }
-          50% {
-            clip: rect(10px, 9999px, 15px, 0);
-            transform: translate(-2px, -2px);
-          }
-          100% {
-            clip: rect(0, 9999px, 5px, 0);
-            transform: translate(0);
-          }
+          0% { clip: rect(0, 9999px, 5px, 0); transform: translate(0); }
+          50% { clip: rect(10px, 9999px, 15px, 0); transform: translate(-2px, -2px); }
+          100% { clip: rect(0, 9999px, 5px, 0); transform: translate(0); }
         }
 
         @keyframes glitchBottom {
-          0% {
-            clip: rect(20px, 9999px, 25px, 0);
-            transform: translate(0);
-          }
-          50% {
-            clip: rect(5px, 9999px, 10px, 0);
-            transform: translate(2px, 2px);
-          }
-          100% {
-            clip: rect(20px, 9999px, 25px, 0);
-            transform: translate(0);
-          }
+          0% { clip: rect(20px, 9999px, 25px, 0); transform: translate(0); }
+          50% { clip: rect(5px, 9999px, 10px, 0); transform: translate(2px, 2px); }
+          100% { clip: rect(20px, 9999px, 25px, 0); transform: translate(0); }
         }
 
         @keyframes neonGlow {
           0% {
-            text-shadow:
-              0 0 5px #00ffcc,
-              0 0 10px #00ffcc,
-              0 0 20px #00ffcc,
-              0 0 40px #00ffcc,
-              0 0 80px #00ffcc;
+            text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc, 0 0 20px #00ffcc,
+              0 0 40px #00ffcc, 0 0 80px #00ffcc;
           }
           100% {
-            text-shadow:
-              0 0 10px #00ffaa,
-              0 0 20px #00ffaa,
-              0 0 30px #00ffaa,
-              0 0 60px #00ffaa,
-              0 0 90px #00ffaa;
+            text-shadow: 0 0 10px #00ffaa, 0 0 20px #00ffaa, 0 0 30px #00ffaa,
+              0 0 60px #00ffaa, 0 0 90px #00ffaa;
           }
         }
 
-        /* NUEVO diseño de portales */
         .portal {
           border-radius: 50%;
           background: radial-gradient(circle at center, #003322 40%, #001100 90%);
-          box-shadow:
-            0 0 20px #00ff99,
-            inset 0 0 40px #00ffbb;
+          box-shadow: 0 0 20px #00ff99, inset 0 0 40px #00ffbb;
           border: 3px solid #00ff99;
-          overflow: visible;
           filter: drop-shadow(0 0 10px #00ff99);
           pointer-events: none;
           z-index: 1;
@@ -230,7 +215,6 @@ export default function LandingPage() {
           animation: portalPulse 3s ease-in-out infinite;
         }
 
-        /* Líneas animadas alrededor del portal */
         .portal::before,
         .portal::after {
           content: "";
@@ -264,39 +248,25 @@ export default function LandingPage() {
 
         @keyframes portalPulse {
           0%, 100% {
-            box-shadow:
-              0 0 20px #00ff99,
-              inset 0 0 40px #00ffbb,
-              0 0 35px #00ffaa;
+            box-shadow: 0 0 20px #00ff99, inset 0 0 40px #00ffbb, 0 0 35px #00ffaa;
             filter: drop-shadow(0 0 15px #00ff99);
             transform: scale(1);
           }
           50% {
-            box-shadow:
-              0 0 35px #00ffaa,
-              inset 0 0 60px #00ffcc,
-              0 0 50px #00ffee;
+            box-shadow: 0 0 35px #00ffaa, inset 0 0 60px #00ffcc, 0 0 50px #00ffee;
             filter: drop-shadow(0 0 25px #00ffcc);
             transform: scale(1.1);
           }
         }
 
         @keyframes spin360 {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
 
         @keyframes spin360Reverse {
-          from {
-            transform: rotate(360deg);
-          }
-          to {
-            transform: rotate(0deg);
-          }
+          from { transform: rotate(360deg); }
+          to { transform: rotate(0deg); }
         }
       `}</style>
     </div>
@@ -365,5 +335,36 @@ const styles = {
     marginLeft: "auto",
     marginRight: "auto",
     transition: "background-color 0.3s ease",
+  },
+  videoOverlay: {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    width: "100vw",
+    height: "100vh",
+    backgroundColor: "#000",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "column",
+    zIndex: 100,
+  },
+  video: {
+    width: "90%",
+    maxWidth: "800px",
+    borderRadius: "12px",
+    boxShadow: "0 0 30px #00ffaa",
+  },
+  skipButton: {
+    marginTop: "20px",
+    fontSize: "1rem",
+    padding: "10px 24px",
+    backgroundColor: "#00ffaa",
+    color: "#001100",
+    border: "none",
+    borderRadius: "8px",
+    fontWeight: "bold",
+    cursor: "pointer",
+    zIndex: 101,
   },
 };

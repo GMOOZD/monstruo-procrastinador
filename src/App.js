@@ -12,6 +12,7 @@ import Episodes from "./pages/Episodes";
 import Locations from "./pages/Locations";
 import Profile from "./pages/Profile";
 import PrivateRoute from "./components/PrivateRoute";
+import Games from "./pages/Games";
 
 function AppContent() {
   const location = useLocation();
@@ -53,6 +54,7 @@ function AppContent() {
         <Route path="/characters/:id" element={<CharacterDetail />} />
         <Route path="/episodes" element={<Episodes />} />
         <Route path="/locations" element={<Locations />} />
+        <Route path="/games" element={<Games />} />
         <Route
           path="/profile"
           element={
