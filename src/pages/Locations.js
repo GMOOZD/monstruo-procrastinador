@@ -1,55 +1,173 @@
 // src/pages/Videos.js
 import React, { useState } from "react";
 
-// ───── 1. Lista de videos con ID legible (YouTubeId ahora es la URL completa) ─────
-const allVideos = [
-  { id: "video1", youtubeId: "https://youtu.be/ECU9wnvfLtQ?si=4URECb2dZ0ts0gjg", titulo: "Pickle Rick", descripcion: "¡Soy un pepinillo!" },
-  { id: "video2", youtubeId: "https://www.youtube-nocookie.com/embed/8L8QuQvpA5U", titulo: "Wubba Lubba Dub-Dub", descripcion: "La frase mítica de Rick." },
-  { id: "video3", youtubeId: "https://www.youtube-nocookie.com/embed/BBU5ggL6dY8", titulo: "Ants in My Eyes Johnson", descripcion: "Interdimensional Cable." },
-  { id: "video4", youtubeId: "https://www.youtube-nocookie.com/embed/Uo5ME4aFUWA", titulo: "Show Me What You Got", descripcion: "¡Get Schwifty!" },
-  { id: "video5", youtubeId: "https://www.youtube-nocookie.com/embed/Vq3iJAgpYIA", titulo: "Evil Morty Theme", descripcion: "La gran revelación." },
-  { id: "video6", youtubeId: "https://www.youtube-nocookie.com/embed/kKBxkGL9rdc", titulo: "Cronenberg World", descripcion: "Dimensión Y rick B." },
-  { id: "video7", youtubeId: "https://www.youtube-nocookie.com/embed/3w1FiS8nZ7Y", titulo: "Mr Meeseeks", descripcion: "¡Existo para servirte!" },
-  { id: "video8", youtubeId: "https://www.youtube-nocookie.com/embed/3DFw51ryhKI", titulo: "Tiny Rick Song", descripcion: "Let Me Out, Tiny Rick!" },
-  { id: "video9", youtubeId: "https://youtu.be/ECU9wnvfLtQ?si=4URECb2dZ0ts0gjg", titulo: "The Cat Misterioso", descripcion: "¿Por qué puede hablar?" },
-  { id: "video10", youtubeId: "https://www.youtube-nocookie.com/embed/fBK2TycIgBA", titulo: "Morty Mind Blowers", descripcion: "Recuerdos borrados." },
-  { id: "video11", youtubeId: "https://www.youtube-nocookie.com/embed/dtSyEzr8b7w", titulo: "Gazorpazorpfield", descripcion: "Otra parodia interdimensional." },
-  { id: "video12", youtubeId: "https://www.youtube-nocookie.com/embed/1wZdQfcvRCA", titulo: "Mr Poopybutthole", descripcion: "¡Ooo-wee!" },
-  { id: "video13", youtubeId: "https://www.youtube-nocookie.com/embed/Ko3ZDoq3Bs0", titulo: "Butter Robot", descripcion: "¿Cuál es mi propósito?" },
-  { id: "video14", youtubeId: "https://www.youtube-nocookie.com/embed/RwCLi9xYVK4", titulo: "Snake Jazz", descripcion: "Jazz serpentino." },
-  { id: "video15", youtubeId: "https://www.youtube-nocookie.com/embed/1hpg7nYZyRo", titulo: "Vat of Acid Plan", descripcion: "El plan de ácido." },
-  { id: "video16", youtubeId: "https://www.youtube-nocookie.com/embed/ekVMFzYtmd8", titulo: "Unity y Rick", descripcion: "Relación tóxica con Unity." },
-  { id: "video17", youtubeId: "https://www.youtube-nocookie.com/embed/EbtCByyqXxA", titulo: "Toxic Rick", descripcion: "Separación de toxinas." },
-  { id: "video18", youtubeId: "https://www.youtube-nocookie.com/embed/3mJ_-hL6nVA", titulo: "Tammy Traiciona", descripcion: "Boda de Birdperson." },
-  { id: "video19", youtubeId: "https://www.youtube-nocookie.com/embed/k0J7p4694Eo", titulo: "Parásitos", descripcion: "Recuerdos falsos." },
-  { id: "video20", youtubeId: "https://www.youtube-nocookie.com/embed/V9J2FgE5K0Y", titulo: "Noob Noob", descripcion: "Héroe olvidado." },
-  { id: "video21", youtubeId: "https://www.youtube-nocookie.com/embed/w8Cbn0iN4W4", titulo: "Worldender", descripcion: "Vindicators pierden." },
-  { id: "video22", youtubeId: "https://www.youtube-nocookie.com/embed/dVQWOMZEwKw", titulo: "Gromflomitas", descripcion: "Ataque al Consejo." },
-  { id: "video23", youtubeId: "https://www.youtube-nocookie.com/embed/4nWJreZBY2M", titulo: "C-137 Historia", descripcion: "Pasado trágico de Rick." },
-  { id: "video24", youtubeId: "https://www.youtube-nocookie.com/embed/TQ-7aV5uHzI", titulo: "Birdperson Renace", descripcion: "Fénix Person." },
-  { id: "video25", youtubeId: "https://www.youtube-nocookie.com/embed/3yKy974JdEc", titulo: "Auto protector", descripcion: "Protege a Summer." },
-  { id: "video26", youtubeId: "https://www.youtube-nocookie.com/embed/NW-0abu7dt8", titulo: "Story Train", descripcion: "Tren de la narrativa." },
-  { id: "video27", youtubeId: "https://www.youtube-nocookie.com/embed/l-4Xs3Eme5Q", titulo: "Vat of Acid Real", descripcion: "Morty cae en el ácido." },
-  { id: "video28", youtubeId: "https://www.youtube-nocookie.com/embed/5qF8sN0hORI", titulo: "Die Hard Summer", descripcion: "Estilo Nakatomi Plaza." },
-  { id: "video29", youtubeId: "https://www.youtube-nocookie.com/embed/jov9D_T1fgE", titulo: "Rick Prime", descripcion: "Revelación del villano." },
-  { id: "video30", youtubeId: "https://www.youtube-nocookie.com/embed/2qzQ0T-RKf8", titulo: "Montaje de Portales", descripcion: "Saltos entre realidades." },
+
+ const allVideos = [
+  {
+    id: "video1",
+    youtubeId: "https://www.youtube-nocookie.com/embed/ECU9wnvfLtQ",
+    titulo: "Pickle Rick",
+    descripcion: "Rick se convierte en un pepinillo para evitar una terapia familiar, desatando caos total en el laboratorio."
+  },
+  {
+    id: "video2",
+    youtubeId: "https://www.youtube-nocookie.com/embed/NR8EjXXoPsM",
+    titulo: "Wubba Lubba Dub-Dub",
+    descripcion: "Rick suelta su frase emblemática 'Wubba Lubba Dub-Dub', que revela un trasfondo emocional inesperado."
+  },
+  {
+    id: "video3",
+    youtubeId: "https://www.youtube-nocookie.com/embed/m1fZ7Ap6ebs",
+    titulo: "Enséñame lo que tienes",
+    descripcion: "Rick y Morty deben impresionar a los líderes alienígenas con un show musical y salvar el planeta."
+  },
+  {
+    id: "video4",
+    youtubeId: "https://www.youtube-nocookie.com/embed/hucNlh9-Fik",
+    titulo: "Tema de Evil Morty",
+    descripcion: "La música que acompaña la revelación de Evil Morty y su agenda oscura contra Rick."
+  },
+  {
+    id: "video5",
+    youtubeId: "https://www.youtube-nocookie.com/embed/3YFW5HoAeKo",
+    titulo: "Mundo Cronenberg",
+    descripcion: "Un experimento de Rick convierte a todos en criaturas grotescas, generando un apocalipsis biológico."
+  },
+  {
+    id: "video7",
+    youtubeId: "https://www.youtube-nocookie.com/embed/l5wvqKcqL7c",
+    titulo: "Señor Meeseeks",
+    descripcion: "Rick crea un Meeseeks para cumplir un deseo trivial, lo que desata caos absurdamente divertido."
+  },
+  {
+    id: "video8",
+    youtubeId: "https://www.youtube-nocookie.com/embed/R0p8gk_zHSA",
+    titulo: "Canción de Tiny Rick",
+    descripcion: "Rick se convierte en adolescente y canta una canción para demostrar que quiere volver a casa."
+  },
+  {
+    id: "video9",
+    youtubeId: "https://www.youtube-nocookie.com/embed/nEiM6YSRFjk",
+    titulo: "El gato misterioso",
+    descripcion: "Un gato parlante con un oscuro misterio obliga a Rick y Morty a investigar su origen."
+  },
+  {
+    id: "video10",
+    youtubeId: "https://www.youtube-nocookie.com/embed/YeaWpr8umZc",
+    titulo: "Recuerdos borrados",
+    descripcion: "Morty descubre memorias eliminadas que lo hacen cuestionarse su realidad y decisiones pasadas."
+  },
+  {
+    id: "video11",
+    youtubeId: "https://www.youtube-nocookie.com/embed/uw7dvyyl8W8",
+    titulo: "Gazorpazorpfield",
+    descripcion: "Parodia delirante que mezcla a Garfield con la violencia exagerada de Gazorpazorp."
+  },
+  {
+    id: "video12",
+    youtubeId: "https://www.youtube-nocookie.com/embed/AmubMqRNsEo",
+    titulo: "Señor Poopybutthole",
+    descripcion: "Aparición sorpresa del entrañable personaje: su vida da un giro impactante."
+  },
+  {
+    id: "video13",
+    youtubeId: "https://www.youtube-nocookie.com/embed/X7HmltUWXgs",
+    titulo: "Robot mantequilla",
+    descripcion: "Un robot cuya única función es pasar mantequilla: una exploración absurda de propósito y existencia."
+  },
+  {
+    id: "video14",
+    youtubeId: "https://www.youtube-nocookie.com/embed/4IezmUT2I3k",
+    titulo: "Jazz de serpientes",
+    descripcion: "Rick y Morty se ven inmersos en un concierto de jazz organizado por serpientes interdimensionales."
+  },
+  {
+    id: "video15",
+    youtubeId: "https://www.youtube-nocookie.com/embed/rsNOQP8QoNI",
+    titulo: "Plan del cubo de ácido",
+    descripcion: "Rick pone en marcha un plan con un cubo de ácido para escapar de una situación insostenible."
+  },
+  {
+    id: "video16",
+    youtubeId: "https://www.youtube-nocookie.com/embed/VNtHLmBVEr0",
+    titulo: "Unity y Rick",
+    descripcion: "La relación de Rick con la entidad colectiva Unity expone temas de control y dependencia emocional."
+  },
+  {
+    id: "video17",
+    youtubeId: "https://www.youtube-nocookie.com/embed/BAZETPrhtFc",
+    titulo: "Rick tóxico",
+    descripcion: "Rick revela su yo más destructivo: episodios de comportamiento tóxico y redención cuestionable."
+  },
+  {
+    id: "video18",
+    youtubeId: "https://www.youtube-nocookie.com/embed/hdssrrfw5tc",
+    titulo: "La traición de Tammy",
+    descripcion: "Tammy traiciona a Birdperson en un emotivo episodio que desvela alianzas inesperadas."
+  },
+  {
+    id: "video19",
+    youtubeId: "https://www.youtube-nocookie.com/embed/LmxTc5BdOUI",
+    titulo: "Parásitos",
+    descripcion: "Rick y Morty enfrentan parásitos que alteran sus recuerdos y ponen en peligro su identidad."
+  },
+  {
+    id: "video20",
+    youtubeId: "https://www.youtube-nocookie.com/embed/xWbakm4qBQc",
+    titulo: "Noob Noob",
+    descripcion: "El personaje olvidado entre los Vengadores recibe su merecido reconocimiento."
+  },
+  {
+    id: "video21",
+    youtubeId: "https://www.youtube-nocookie.com/embed/6crlvh90xq8",
+    titulo: "Worldender",
+    descripcion: "Los Vengadores Interestelares se enfrentan a Worldender en una misión que sale mal."
+  },
+  {
+    id: "video22",
+    youtubeId: "https://www.youtube-nocookie.com/embed/qDr9axb7X7E",
+    titulo: "Gromflomitas",
+    descripcion: "El Imperio Gromflomita orquesta un ataque al Consejo Galáctico con consecuencias serias."
+  },
+  {
+    id: "video23",
+    youtubeId: "https://www.youtube-nocookie.com/embed/FRrQF5SCr1s",
+    titulo: "Historia de C-137",
+    descripcion: "Se desvela el pasado trágico y complejo de Rick del universo C-137."
+  },
+  {
+    id: "video24",
+    youtubeId: "https://www.youtube-nocookie.com/embed/PlLcZ5VRegg",
+    titulo: "Resurrección de Birdperson",
+    descripcion: "Birdperson renace tras un evento catastrófico en un momento emocional clave."
+  },
+  {
+    id: "video25",
+    youtubeId: "https://www.youtube-nocookie.com/embed/aHENf9_eF9A",
+    titulo: "Protección a Summer",
+    descripcion: "Rick activa un modo sobreprotector para salvar a Summer de un peligro inminente."
+  }
 ];
+
+
+
 
 // ───── 2. Estilos ─────
 const styles = {
   container: {
 
-    container: {
-    fontFamily: "Rubik', sans-serif",
+    fontFamily: "'Rubik', sans-serif",
     color: '#00ffcc',
     minHeight: '100vh',
-    padding: '2rem',
+    paddingTop: '5rem',
+    paddingRight: '2rem',
+    paddingBottom: '2rem',
+    paddingLeft: '2rem',
     textAlign: 'center',
   },
   title: {
     textShadow: '0 0 5px #00ffcc, 0 0 10px #00ffaa',
     marginBottom: '2rem',
-  },
   },
 
   grid: {
@@ -103,7 +221,7 @@ const styles = {
 // ───── 3. Componente principal ─────
 export default function Videos() {
   const [page, setPage] = useState(1);
-  const videosPerPage = 10;
+  const videosPerPage = 6;
   const totalPages = Math.ceil(allVideos.length / videosPerPage);
   const start = (page - 1) * videosPerPage;
   const currentVideos = allVideos.slice(start, start + videosPerPage);

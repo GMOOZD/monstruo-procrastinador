@@ -1,7 +1,7 @@
 // src/pages/Personajes.js
 import React, { useEffect, useState } from 'react';
 
-// You can use mockData or fetch from an API as needed
+
 const mockData = [
   {
     nombre: 'Rick Sánchez',
@@ -18,7 +18,7 @@ const mockData = [
     descripcion: 'Hermana de Morty. Inteligente, decidida y cansada del drama familiar.',
     imagen: 'https://rickandmortyapi.com/api/character/avatar/3.jpeg',
   },
-  // Add more characters here if you want
+
   {
     nombre: 'Beth Smith',
     descripcion: 'Hija de Rick, veterinaria y madre de Morty y Summer. A menudo en crisis existencial.',
@@ -64,7 +64,7 @@ const styles = {
   title: {
     textShadow:  '0 0 5px #00ffcc, 0 0 10px #00ffaa',
     marginBottom: '2rem',
-    color: '#0055aa', // Adjusted for better contrast
+    color: '#0055aa', 
   },
   grid: {
     display: 'grid',
@@ -74,7 +74,7 @@ const styles = {
     margin: '0 auto',
   },
   card: {
-    // Keep a subtle background for the individual cards if you want them to stand out
+    
     background: 'rgba(0, 255, 204, 0.1)',
     border: '2px solid #00ffaa',
     borderRadius: '15px',
@@ -88,10 +88,10 @@ const styles = {
   },
   h2: {
     marginTop: '0.5rem',
-    color: '#0055aa', // Adjusted for readability on card background
+    color: '#0055aa', 
   },
   p: {
-    color: '#555555', // Adjusted to a darker grey for better readability
+    color: '#555555', 
   },
   img: {
     width: '100%',
@@ -105,13 +105,7 @@ const Personajes = () => {
   const [hoverIndex, setHoverIndex] = useState(null);
 
   useEffect(() => {
-    // In a real application, you'd fetch data here:
-    // fetch('https://rickandmortyapi.com/api/character')
-    //   .then(res => res.json())
-    //   .then(data => setPersonajes(data.results))
-    //   .catch(err => console.error("Error fetching characters:", err));
-
-    // Using mockData for demonstration
+  
     setTimeout(() => {
       setPersonajes(mockData);
     }, 500);
@@ -123,7 +117,7 @@ const Personajes = () => {
       <div style={styles.grid}>
         {personajes.map((personaje, index) => (
           <div
-            key={index} // Using index as key is okay for static lists, but a unique ID is better for dynamic lists
+            key={index} 
             style={{
               ...styles.card,
               ...(hoverIndex === index ? styles.cardHover : {}),

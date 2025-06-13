@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useCart } from '../context/CartContext'; // Import useCart
 
 const styles = {
   container: {
@@ -71,9 +72,11 @@ const styles = {
 const Episodios = () => {
   const [temporadas, setTemporadas] = useState([]);
   const [temporadaSeleccionada, setTemporadaSeleccionada] = useState(null);
-  const [carrito, setCarrito] = useState([]);
   const [hoverIndex, setHoverIndex] = useState(null);
   const [error, setError] = useState('');
+
+  // Use the cart context
+  const { carrito, addToCart, limpiarCarrito, removeFromCart } = useCart(); // Destructure functions you need
 
   useEffect(() => {
     fetch("https://mock.apidog.com/m1/912109-894454-default/temporadas")
@@ -96,18 +99,28 @@ const Episodios = () => {
     setTemporadaSeleccionada(temp || null);
   };
 
-  const agregarAlCarrito = (ep, temporada) => {
-    setCarrito([...carrito, { ...ep, temporada: temporada.season_number }]);
+  // Modify agregarAlCarrito to use the context's addToCart
+  const handleAddToCart = (ep, temporada) => {
+    // Ensure the item has a unique ID. If not, create one or use a combination.
+    // This is crucial for removeFromCart to work correctly.
+    const itemToAdd = { ...ep, temporada: temporada.season_number, id: ep.id || `${ep.episode_number}-${temporada.season_number}` };
+    addToCart(itemToAdd);
+  };
+
+  // Modify vaciarCarrito to use the context's limpiarCarrito
+  const handleVaciarCarrito = () => {
+    if (window.confirm("¿Vaciar el carrito?")) {
+      limpiarCarrito();
+    }
   };
 
   const guardarCarrito = () => {
+    // The cart state is now managed by the context.
+    // If your CartContext already handles persistence, this might not be needed here.
     localStorage.setItem("carrito_rickmorty", JSON.stringify(carrito));
     alert("¡Carrito guardado!");
   };
 
-  const vaciarCarrito = () => {
-    if (window.confirm("¿Vaciar el carrito?")) setCarrito([]);
-  };
 
   return (
     <div style={styles.container}>
@@ -126,20 +139,38 @@ const Episodios = () => {
         </select>
       )}
 
+      {/* Displaying the cart from the context */}
       {carrito.length > 0 && (
         <div style={styles.carritoBox}>
           <h3>Carrito</h3>
           <ul>
             {carrito.map((ep, i) => (
-              <li key={i}>
-                {ep.name || `Episodio ${ep.episode_number}`} (T{ep.temporada})
+              <li key={ep.id || i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>
+                  {ep.name || `Episodio ${ep.episode_number}`} (T{ep.temporada}) - ${ep.price}
+                </span>
+                <button
+                  onClick={() => removeFromCart(ep.id)} // Use removeFromCart from context
+                  style={{
+                    marginLeft: 10,
+                    background: '#ff0033',
+                    color: '#fff',
+                    border: 'none',
+                    borderRadius: '4px',
+                    padding: '4px 8px',
+                    cursor: 'pointer',
+                    fontSize: '0.7em'
+                  }}
+                >
+                  Quitar
+                </button>
               </li>
             ))}
           </ul>
           <p><strong>Total:</strong> ${carrito.reduce((s, ep) => s + (Number(ep.price) || 0), 0)}</p>
           <div style={styles.carritoButtons}>
             <button style={styles.button} onClick={guardarCarrito}>Guardar</button>
-            <button style={{ ...styles.button, background: '#ff0033', color: '#fff' }} onClick={vaciarCarrito}>Vaciar</button>
+            <button style={{ ...styles.button, background: '#ff0033', color: '#fff' }} onClick={handleVaciarCarrito}>Vaciar</button>
           </div>
         </div>
       )}
@@ -153,7 +184,7 @@ const Episodios = () => {
             <div>
               {temporadaSeleccionada.episodes.map((ep, i) => (
                 <div
-                  key={i}
+                  key={ep.id || i} // Use ep.id for a more robust key if available
                   style={{
                     ...styles.episodio,
                     ...(hoverIndex === i ? { background: 'rgba(0,255,204,0.15)' } : {}),
@@ -165,7 +196,7 @@ const Episodios = () => {
                   <p><strong>Precio:</strong> ${ep.price}</p>
                   <p><strong>Descripción:</strong> {ep.overview || 'Sin descripción.'}</p>
                   {ep.price && (
-                    <button style={styles.button} onClick={() => agregarAlCarrito(ep, temporadaSeleccionada)}>
+                    <button style={styles.button} onClick={() => handleAddToCart(ep, temporadaSeleccionada)}>
                       Comprar
                     </button>
                   )}
@@ -177,6 +208,6 @@ const Episodios = () => {
       )}
     </div>
   );
-};
+}
 
 export default Episodios;
