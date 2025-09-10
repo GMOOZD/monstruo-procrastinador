@@ -1,3 +1,4 @@
+// src/App.js
 import {
   BrowserRouter as Router,
   Routes,
@@ -10,7 +11,6 @@ import { CartProvider } from "./context/CartContext";
 import { AuthProvider, useAuthContext } from "./context/AuthContext";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
 
-import Navbar from "./components/Navbar";
 import LandingPage from "./pages/LandingPage";
 import Login from "./pages/Login";
 import Characters from "./pages/Characters";
@@ -20,6 +20,7 @@ import Locations from "./pages/Locations";
 import Profile from "./pages/Profile";
 import PrivateRoute from "./components/PrivateRoute";
 import Games from "./pages/Games";
+import Registro from "./pages/Registro";
 
 function AppContent() {
   const location = useLocation();
@@ -40,15 +41,13 @@ function AppContent() {
     };
   }, [color]);
 
-  const hideNavbar = location.pathname === "/" || location.pathname === "/login";
-
   return (
     <>
-      {!hideNavbar && <Navbar />}
       <Routes>
         {/* Públicas */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/registro" element={<Registro />} />
 
         {/* Protegidas */}
         <Route

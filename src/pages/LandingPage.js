@@ -1,370 +1,376 @@
+// src/pages/LandingPage.jsx
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 
 export default function LandingPage() {
   const navigate = useNavigate();
   const [fadeIn, setFadeIn] = useState(false);
-  const [portals, setPortals] = useState([]);
-  const [showVideo, setShowVideo] = useState(false);
-  const starsRef = useRef(null);
+  const [showGuide, setShowGuide] = useState(false);
 
-  useEffect(() => {
-    setFadeIn(true);
-    createStars(600);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  useEffect(() => { setFadeIn(true); }, []);
 
-  const handleResize = () => {
-    createStars(600);
-  };
-
-  const createStars = (count) => {
-    const canvas = starsRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const w = (canvas.width = window.innerWidth);
-    const h = (canvas.height = window.innerHeight);
-
-    let starsArray = [];
-    for (let i = 0; i < count; i++) {
-      starsArray.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        radius: Math.random() * 1.2 + 0.3,
-        alpha: Math.random(),
-        delta: 0.003 + Math.random() * 0.01,
-        vy: (Math.random() - 0.5) * 0.15,
-        vx: (Math.random() - 0.5) * 0.15,
-      });
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, w, h);
-
-      const gradient = ctx.createRadialGradient(w / 2, h / 2, w / 10, w / 2, h / 2, w);
-      gradient.addColorStop(0, "#001522");
-      gradient.addColorStop(1, "#000010");
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, w, h);
-
-      starsArray.forEach((star) => {
-        star.alpha += star.delta;
-        if (star.alpha <= 0 || star.alpha >= 1) star.delta = -star.delta;
-        star.x += star.vx;
-        star.y += star.vy;
-        if (star.x < 0 || star.x > w) star.vx = -star.vx;
-        if (star.y < 0 || star.y > h) star.vy = -star.vy;
-
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, 2 * Math.PI);
-        ctx.fillStyle = `rgba(0, 255, 204, ${star.alpha})`;
-        ctx.shadowColor = "#00ffcc";
-        ctx.shadowBlur = 6;
-        ctx.fill();
-      });
-
-      requestAnimationFrame(animate);
-    };
-    animate();
-  };
-
-  const handleAddPortal = (e) => {
-    const size = 120 + Math.random() * 100;
-    setPortals((old) => [
-      ...old,
-      {
-        id: Math.random(),
-        x: e.clientX - size / 2,
-        y: e.clientY - size / 2,
-        size,
-      },
-    ]);
-  };
-
-  const handleContinue = () => {
-    setShowVideo(true);
-  };
-
-  const handleSkip = () => {
-    navigate("/login");
-  };
+  // 👉 Lógica: primera pantalla
+  const handleContinue = () => setShowGuide(true);
 
   return (
-    <div
-      onClick={handleAddPortal}
-      style={{ ...styles.container, ...(fadeIn ? styles.fadeIn : {}) }}
-    >
-      <canvas ref={starsRef} style={styles.canvas} />
+    <div style={{ ...styles.container, ...(fadeIn ? styles.fadeIn : {}) }}>
+      {/* Fondo */}
+      <div style={styles.bgImage} aria-hidden="true" />
 
-      {portals.map((portal) => (
-        <div
-          key={portal.id}
-          className="portal"
-          style={{
-            "--top": portal.y + "px",
-            "--left": portal.x + "px",
-            "--size": portal.size + "px",
-            position: "fixed",
-            top: portal.y,
-            left: portal.x,
-            width: portal.size,
-            height: portal.size,
-          }}
-        />
-      ))}
-
-      <h1 style={styles.title} className="glitch" data-text="RICK Y MORTY COMPANION APP">
-        RICK Y MORTY COMPANION APP
-      </h1>
-
-      <p style={styles.subtitle}>
-        EXPLORA PERSONAJES, EPISODIOS Y DIMENSIONES DEL MULTIVERSO.
-      </p>
-      <p style={styles.subtitle}>
-        CREATORS: INÉS LAMARCA, PABLO MORETA, GUILLERMO MOVILLA
-      </p>
-
-      <button onClick={handleContinue} style={styles.button}>
-        ENTRAR AL PORTAL
-      </button>
-
-      {showVideo && (
-        <div style={styles.videoOverlay}>
-          <video
-            src="/video-intro.mp4"
-            style={styles.video}
-            autoPlay
-            controls={false}
-            onEnded={handleSkip}
+      {/* Intro (pantalla 1) */}
+      {!showGuide && (
+        <>
+          {/* Avión detrás del monstruo */}
+          <img
+            src="/avion.png"
+            alt="Avión decorativo"
+            style={styles.decorAvion}
+            draggable="false"
           />
-          <button style={styles.skipButton} onClick={handleSkip}>
-            SKIP →
-          </button>
-        </div>
+
+          {/* Monstruo */}
+          <img
+            src="/mounstruo.png"
+            alt="Monstruo procrastinador"
+            style={styles.monster}
+            draggable="false"
+          />
+          
+          {/* Imagen decorativa: balón de fútbol */}
+          <img
+            src="/futbol.png"
+            alt="Balón decorativo"
+            style={styles.decorFutbol}
+            draggable="false"
+          />
+
+          {/* Monstruo más grande y apoyado en el borde inferior */}
+          
+          <img
+            src="/mounstruo.png"
+            alt="Monstruo procrastinador"
+            style={styles.monster}
+            draggable="false"
+          />
+
+          {/* Bloque de título + copy + botón (todo se centra entre sí) */}
+          <div style={styles.textBlock}>
+            <h1 style={styles.title}>
+              <span style={styles.hola}>¡HOLA!</span>
+              <br />
+              <span style={{ ...styles.soyEl, display: "block", textAlign: "right" }}>
+               ¡SOY EL
+              </span>
+              <br />
+              <span style={styles.monstruoWord}>MONSTRUO</span>
+              <br />
+              <span style={styles.procrastinadorWord}>PROCRASTINADOR!</span>
+              </h1>
+              
+            {/* Copy dentro de cuadro blanco */}
+            <div style={styles.copyCard}>
+              <p style={styles.supportText}>
+                <em>Un monstruo travieso ha llegado.</em><br />
+                Tu misión es vencer la pereza y conquistar cada reto.
+                <br />
+                ¡Explora, aprende y demuestra tu poder creativo!
+              </p>
+            </div>
+
+            {/* Botón centrado respecto al bloque */}
+            <button onClick={handleContinue} style={styles.enterBtnInline} aria-label="Entrar">
+              <img src="/boton_entrar.svg" alt="Entrar" style={styles.enterImg} draggable="false" />
+            </button>
+          </div>
+        </>
       )}
 
-      <style>{`
-        .glitch {
-          position: relative;
-          color: #00ffcc;
-          font-weight: 900;
-          font-size: 3.5rem;
-          text-transform: uppercase;
-          text-align: center;
-          animation: neonGlow 1.5s ease-in-out infinite alternate;
-          user-select: none;
-        }
-        .glitch::before,
-        .glitch::after {
-          content: attr(data-text);
-          position: absolute;
-          left: 0; right: 0;
-          opacity: 0.8;
-          clip: rect(0, 900px, 0, 0);
-        }
-        .glitch::before {
-          animation: glitchTop 1s infinite linear alternate-reverse;
-          color: #00ffaa;
-          z-index: -1;
-          top: -2px;
-          left: 2px;
-          text-shadow: -2px 0 #ff00c8;
-        }
-        .glitch::after {
-          animation: glitchBottom 1.5s infinite linear alternate;
-          color: #00ffaa;
-          z-index: -1;
-          top: 2px;
-          left: -2px;
-          text-shadow: 2px 0 #00fff7;
-        }
+      {/* Segunda pantalla: Sabio Guía (sin cambios) */}
+      {showGuide && (
+  <div style={styles.overlay}>
+    {/* Columna izquierda: Sabio */}
+    <div style={styles.guideCol}>
+      <img
+        src="/sabio_guia1.png"
+        alt="Sabio guía"
+        style={styles.guide}
+        draggable="false"
+      />
+    </div>
 
-        @keyframes glitchTop {
-          0% { clip: rect(0, 9999px, 5px, 0); transform: translate(0); }
-          50% { clip: rect(10px, 9999px, 15px, 0); transform: translate(-2px, -2px); }
-          100% { clip: rect(0, 9999px, 5px, 0); transform: translate(0); }
-        }
+    {/* Columna derecha: Tarjeta + botón */}
+    <div style={styles.textBlockGuide}>
+      {/* Tarjeta blanca */}
+      <div style={styles.copyCardGuide}>
+        <h1 style={{ ...styles.titleGuide, ...styles.strokeHeavy }}>
+          ¡Hola, hola!
+        </h1>
 
-        @keyframes glitchBottom {
-          0% { clip: rect(20px, 9999px, 25px, 0); transform: translate(0); }
-          50% { clip: rect(5px, 9999px, 10px, 0); transform: translate(2px, 2px); }
-          100% { clip: rect(20px, 9999px, 25px, 0); transform: translate(0); }
-        }
+        <p style={styles.supportTextGuide}>
+          Soy el Sabio Guía, y te llevaré 
+          <br />
+          en una aventura increíble.
+          <br />
+          Una historia llena de decisiones, emociones…
+          <br />
+          ¡y un monstruo travieso al que deberás vencer!
+          <br />
+          Te contaré de Peter, un niño curioso y divertido, 
+          <br />
+          pero que siempre deja todo para después.
+          <br />
+          Escucha bien, porque al final, ¡podrías ser tú 
+          <br />
+          quien derrote al Monstruo Procrastinador!
+          <br />
+          ¿Listo para ayudar?
+        </p>
+      </div>
 
-        @keyframes neonGlow {
-          0% {
-            text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc, 0 0 20px #00ffcc,
-              0 0 40px #00ffcc, 0 0 80px #00ffcc;
-          }
-          100% {
-            text-shadow: 0 0 10px #00ffaa, 0 0 20px #00ffaa, 0 0 30px #00ffaa,
-              0 0 60px #00ffaa, 0 0 90px #00ffaa;
-          }
-        }
-
-        .portal {
-          border-radius: 50%;
-          background: radial-gradient(circle at center, #003322 40%, #001100 90%);
-          box-shadow: 0 0 20px #00ff99, inset 0 0 40px #00ffbb;
-          border: 3px solid #00ff99;
-          filter: drop-shadow(0 0 10px #00ff99);
-          pointer-events: none;
-          z-index: 1;
-          transform-style: preserve-3d;
-          animation: portalPulse 3s ease-in-out infinite;
-        }
-
-        .portal::before,
-        .portal::after {
-          content: "";
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          border-radius: 50%;
-          border: 2px solid #00ffaa;
-          width: 130%;
-          height: 130%;
-          transform-origin: center;
-          filter: drop-shadow(0 0 5px #00ffbb);
-        }
-
-        .portal::before {
-          animation: spin360 6s linear infinite;
-          margin-left: -65%;
-          margin-top: -65%;
-          opacity: 0.7;
-        }
-
-        .portal::after {
-          border-color: #00ddaa;
-          animation: spin360Reverse 9s linear infinite;
-          margin-left: -70%;
-          margin-top: -70%;
-          opacity: 0.4;
-          width: 150%;
-          height: 150%;
-        }
-
-        @keyframes portalPulse {
-          0%, 100% {
-            box-shadow: 0 0 20px #00ff99, inset 0 0 40px #00ffbb, 0 0 35px #00ffaa;
-            filter: drop-shadow(0 0 15px #00ff99);
-            transform: scale(1);
-          }
-          50% {
-            box-shadow: 0 0 35px #00ffaa, inset 0 0 60px #00ffcc, 0 0 50px #00ffee;
-            filter: drop-shadow(0 0 25px #00ffcc);
-            transform: scale(1.1);
-          }
-        }
-
-        @keyframes spin360 {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes spin360Reverse {
-          from { transform: rotate(360deg); }
-          to { transform: rotate(0deg); }
-        }
-      `}</style>
+      {/* Botón alineado a la derecha del cuadro */}
+      <div style={styles.ctaWrapperRight}>
+        <button
+          onClick={() => navigate("/registro")}
+          style={styles.skipBtn}
+          aria-label="Comenzar la aventura"
+        >
+          <img
+            src="/boton_aventura.svg"
+            alt="Comenzar la aventura"
+            style={styles.skipImg}
+            draggable="false"
+          />
+        </button>
+      </div>
+    </div>
+  </div>
+)}
     </div>
   );
 }
 
+/* === Estilos === */
 const styles = {
   container: {
+    position: "relative",
     height: "100vh",
     width: "100vw",
     overflow: "hidden",
-    backgroundColor: "#000010",
-    position: "relative",
     userSelect: "none",
-    cursor: "crosshair",
     opacity: 0,
-    transition: "opacity 2s ease",
+    transition: "opacity 800ms ease",
+    backgroundColor: "#cfead5",
   },
-  fadeIn: {
-    opacity: 1,
-  },
-  canvas: {
-    position: "fixed",
-    top: 0,
-    left: 0,
+  fadeIn: { opacity: 1 },
+
+  bgImage: {
+    position: "absolute",
+    inset: 0,
+    backgroundImage: "url('/background.png')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
     zIndex: 0,
+  },
+
+  /* === Intro === */
+  decorAvion: {
+  position: "absolute",
+  bottom: "9vh",   // 👈 ajusta la altura según quieras que vuele
+  right: "45vw",    // 👈 un poco a la derecha del borde izquierdo
+  width: "150px",  // 👈 tamaño del avión (ajústalo según imagen)
+  height: "auto",
+  zIndex: 0,       // detrás del monstruo
+  transform: "rotate(-5deg)", // opcional: darle inclinación
+},
+
+  monster: {
+    position: "absolute",
+    left: "2.5vw",
+    bottom: 0,
+    maxHeight: "85vh",     // más grande
+    width: "auto",
+    zIndex: 1,
     pointerEvents: "none",
-    display: "block",
   },
-  title: {
-    color: "#00ffcc",
-    textAlign: "center",
-    marginTop: "15vh",
-    fontWeight: "900",
-    fontSize: "3.5rem",
-    textTransform: "uppercase",
-    userSelect: "none",
-    zIndex: 10,
-    position: "relative",
+
+  decorFutbol: {
+  position: "absolute",
+  bottom: "2vh",   // pegado al borde inferior
+  right: "3vw",    // pegado al borde derecho
+  width: "220px",  // tamaño del balón
+  height: "auto",
+  zIndex: 2,       // 👈 si quieres que esté encima del monstruo, usa 2; si debajo, pon 0
+  opacity: 0.95,   // opcional, un poco translúcido
   },
-  subtitle: {
-    color: "#00ffaa",
-    textAlign: "center",
-    fontWeight: "600",
-    fontSize: "1.2rem",
-    marginTop: 12,
-    userSelect: "none",
-    zIndex: 10,
-    position: "relative",
-  },
-  button: {
-    cursor: "pointer",
-    fontSize: 18,
-    fontWeight: "bold",
-    padding: "12px 36px",
-    borderRadius: 8,
-    border: "none",
-    backgroundColor: "#00ffaa",
-    color: "#001100",
-    marginTop: 35,
-    userSelect: "none",
-    position: "relative",
-    zIndex: 10,
-    alignSelf: "center",
-    display: "block",
-    marginLeft: "auto",
-    marginRight: "auto",
-    transition: "background-color 0.3s ease",
-  },
-  videoOverlay: {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    width: "100vw",
-    height: "100vh",
-    backgroundColor: "#000",
+
+  textBlock: {
+    position: "absolute",
+    top: "9vh",
+    right: "7vw",
+    maxWidth: "500px",
+    zIndex: 2,
     display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
     flexDirection: "column",
-    zIndex: 100,
+    alignItems: "stretch",
+    gap: "0.1rem",
   },
-  video: {
-    width: "90%",
-    maxWidth: "800px",
-    borderRadius: "12px",
-    boxShadow: "0 0 30px #00ffaa",
+
+  // Contornos (compatibles con WebKit/Chromium + fallback con sombras)
+  strokeHeavy: {
+    WebkitTextStroke: "5px #ffffffff",
+    textShadow:
+      "2px 0 0 #000,-2px 0 0 #000,0 2px 0 #000,0 -2px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000",
   },
-  skipButton: {
-    marginTop: "20px",
-    fontSize: "1rem",
-    padding: "10px 24px",
-    backgroundColor: "#00ffaa",
-    color: "#001100",
+  strokeMedium: {
+    WebkitTextStroke: "3px #ffffffff",
+    textShadow:
+      "2px 0 0 #000,-2px 0 0 #000,0 2px 0 #000,0 -2px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000",
+  },
+
+  // Jerarquía del título (según wireframe)
+  title: {
+  margin: 0,
+  fontWeight: 900,
+  fontFamily: `'ARCO', sans-serif`,
+  lineHeight: 0.6, // 👈 espaciado mínimo entre líneas
+},
+
+hola: { 
+  display: "block",
+  color: "#EFD552",
+  fontSize: "9rem",       // 👈 gigante, ocupa todo el ancho
+  textAlign: "left",
+  WebkitTextStroke: "4px #ffffffff"
+},
+
+soyEl: { 
+  display: "block",
+  color: "#7EC8E0",
+  fontSize: "4rem",     // 👈 casi la mitad de HOLA
+  textAlign: "right",     // 👈 pegado a la derecha
+  WebkitTextStroke: "4px #ffffffff"
+},
+
+monstruoWord: { 
+  display: "block",
+  color: "#FF7043",
+  fontSize: "5rem",     // 👈 ancho completo como HOLA
+  textAlign: "left",
+  WebkitTextStroke: "4px #ffffffff"
+},
+
+procrastinadorWord: { 
+  display: "block",
+  color: "#FF7043",
+  fontSize: "3rem",     // 👈 mismo ancho del cuadro
+  textAlign: "left",
+  WebkitTextStroke: "4px #ffffffff"
+},
+
+
+  // Copy en tarjeta blanca
+  copyCard: {
+    background: "#ffffffff",
+    marginTop: "2rem",
+    marginBottom: "2rem",
+    borderRadius: "14px",
+    padding: "1rem 1.25rem",
+    boxShadow: "0 10px 24px rgba(0,0,0,0.12)",
+  },
+  supportText: {
+    margin: 0,
+    color: "#286024",
+    fontSize: "clamp(16px, 1.4vw, 20px)",
+    lineHeight: 1.45,
+    fontFamily: `'LettersForLearners', sans-serif`,
+    textAlign: "left",
+  },
+
+  // Botón centrado respecto al bloque derecho (no absoluto global)
+  enterBtnInline: {
+    background: "transparent",
     border: "none",
-    borderRadius: "8px",
-    fontWeight: "bold",
+    padding: 0,
     cursor: "pointer",
-    zIndex: 101,
+    alignSelf: "center",      // centrado bajo copy & título
+    marginTop: "0.5rem",
   },
-};
+  enterImg: { width: 200, height: "auto", display: "block" },
+
+  /* === Pantalla Guía === */
+overlay: {
+  position: "absolute",
+  inset: 0,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  padding: "6vw",
+  zIndex: 10,
+},
+
+guideCol: {
+  flex: "0 0 46%",
+  display: "flex",
+  justifyContent: "flex-start",
+},
+
+guide: {
+  maxHeight: "90vh",
+  width: "auto",
+  pointerEvents: "none",
+},
+
+textBlockGuide: {
+  flex: "0 0 52%",   // 👈 antes 42%, ahora más ancho
+  display: "flex",
+  flexDirection: "column",
+  gap: "1rem",
+  zIndex: 11,
+  textAlign: "left",
+},
+
+copyCardGuide: {
+  background: "#fff",
+  borderRadius: "14px",
+  padding: "1.25rem 1.5rem",
+  boxShadow: "0 12px 30px rgba(0,0,0,0.12)",
+  width: "100%",       // ocupa todo el ancho de su columna
+  maxWidth: "560px",   // 👈 subí el límite (antes 500px)
+  minHeight: "200px",
+  height: "auto",
+},
+
+ctaWrapperRight: {
+  display: "flex",
+  justifyContent: "flex-end", // 👈 botón a la derecha
+  marginTop: "0.5rem",
+},
+
+titleGuide: {
+  color: "#EFD552",
+  fontSize: "2.8rem",
+  marginBottom: "1rem",
+  fontFamily: `'ARCO', sans-serif`,
+},
+
+supportTextGuide: {
+  color: "#286024",
+  fontSize: "1.1rem",
+  lineHeight: 1.6,
+  marginBottom: "2rem",
+  fontFamily: `'LettersForLearners', sans-serif`,
+},
+
+skipBtn: { 
+  background: "transparent", 
+  border: "none", 
+  cursor: "pointer" 
+},
+
+skipImg: { 
+  width: 220, 
+  height: "auto", 
+  display: "block" 
+},
+}

@@ -1,107 +1,129 @@
+// src/pages/Login.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "../context/AuthContext";
 
-const styles = {
-  container: {
-    fontFamily: "'ubik', sans-serif",
-    color: '#ffffff',
-    minHeight: '100vh',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    background: 'linear-gradient(to bottom, #000022, #001122)',
-    textAlign: 'center',
-    padding: '2rem',
-  },
-  form: {
-    backgroundColor: 'rgba(0, 255, 204, 0.1)',
-    border: '2px solid #00ffaa',
-    borderRadius: '15px',
-    padding: '2rem',
-    width: '100%',
-    maxWidth: '400px',
-    boxShadow: '0 0 20px #00ffaa66',
-  },
-  title: {
-    color: '#00ffaa',
-    fontSize: '1.8rem',
-    marginBottom: '1.5rem',
-    textShadow: '0 0 5px #00ffaa, 0 0 10px #00ccff',
-  },
-  input: {
-    width: '100%',
-    padding: '0.75rem',
-    marginBottom: '1rem',
-    borderRadius: '8px',
-    border: '1px solid #00ffaa',
-    backgroundColor: '#001122',
-    color: '#ffffff',
-    fontSize: '1rem',
-    outline: 'none',
-  },
-  button: {
-    width: '100%',
-    padding: '0.75rem',
-    borderRadius: '8px',
-    border: 'none',
-    backgroundColor: '#00ffaa',
-    color: '#000',
-    fontWeight: 'bold',
-    fontSize: '1rem',
-    cursor: 'pointer',
-    transition: 'all 0.3s ease',
-  },
-  buttonHover: {
-    backgroundColor: '#00ffcc',
-    boxShadow: '0 0 15px #00ffaa',
-  },
-};
-
 export default function Login() {
   const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const { login } = useAuthContext();
+  const { login, userAvatar } = useAuthContext();
   const navigate = useNavigate();
-  const [hover, setHover] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    login(username, password);
-    navigate("/profile");
+    if (username.trim() !== "") {
+      login(username); // Guarda { nombre, avatar } en contexto
+      navigate("/profile");
+    }
   };
+
+  // Determinar qué avatar mostrar
+  const avatarSrc =
+    userAvatar === "niña" ? "/boton_niña.svg" : "/boton_niño.svg";
 
   return (
     <div style={styles.container}>
       <form style={styles.form} onSubmit={handleSubmit}>
-        <h2 style={styles.title}>Inicia Sesión</h2>
+        {/* Icono dinámico */}
+        <img src={avatarSrc} alt={`icono ${userAvatar}`} style={styles.icon} />
+
+        {/* Campo Nombre */}
+        <label htmlFor="username" style={styles.label}>
+          Nombre:
+        </label>
         <input
+          id="username"
           style={styles.input}
           type="text"
-          placeholder="Usuario"
+          placeholder="Escribe tu nombre"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
         />
-        <input
-          style={styles.input}
-          type="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <button
-          type="submit"
-          style={{
-            ...styles.button,
-            ...(hover ? styles.buttonHover : {}),
-          }}
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
-        >
-          Entrar
-        </button>
+
+        {/* Botón en la esquina inferior derecha */}
+        <div style={styles.buttonWrapper}>
+          <button
+            type="submit"
+            disabled={!username.trim()}
+            style={{ border: "none", background: "transparent" }}
+          >
+            <img
+              src={
+                username.trim()
+                  ? "/boton_siguiente.svg"
+                  : "/boton_seguir.svg"
+              }
+              alt="botón seguir"
+              style={{
+                ...styles.button,
+                transform: username.trim() ? "scale(1.05)" : "none",
+              }}
+            />
+          </button>
+        </div>
       </form>
     </div>
   );
 }
+
+/* === Estilos en el mismo archivo === */
+const styles = {
+  container: {
+    fontFamily: "'Comic Neue', cursive",
+    minHeight: "100vh",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    background: "url('/background.png') no-repeat center center / cover",
+    padding: "1rem",
+  },
+  form: {
+    position: "relative",
+    backgroundColor: "#ffffff",
+    borderRadius: "25px",
+    padding: "2rem",
+    width: "100%",
+    maxWidth: "650px",
+    minHeight: "400px",
+    boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
+    textAlign: "center",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  icon: {
+    width: "140px",
+    height: "140px",
+    marginBottom: "1.5rem",
+  },
+  label: {
+    display: "block",
+    fontSize: "1.2rem",
+    fontWeight: "bold",
+    color: "#333",
+    marginBottom: "0.5rem",
+  },
+  input: {
+    backgroundColor: "#ffe680",
+    border: "none",
+    borderRadius: "10px",
+    padding: "0.8rem 1rem",
+    width: "60%",
+    fontSize: "1.1rem",
+    textAlign: "center",
+    fontFamily: "'Comic Neue', cursive",
+    outline: "none",
+    marginBottom: "2rem",
+  },
+  buttonWrapper: {
+    position: "absolute",
+    bottom: "15px",
+    right: "20px",
+  },
+  button: {
+    width: "60px",
+    height: "60px",
+    cursor: "pointer",
+    transition: "transform 0.2s ease",
+  },
+};
